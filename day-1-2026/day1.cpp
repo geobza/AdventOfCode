@@ -32,11 +32,16 @@ int main() {
     sort(vec.begin(), vec.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
     
     long long prod = 1;
+    long long bottom_prod = 1;
     for (int i = 0; i < 3; i++) {
-        cout << vec[i].first << endl;
+        cout << i << ":" << vec[i].first << endl;
         prod *= vec[i].first;
+
+        cout << vec.size() - 1 - i << "b:" << vec[vec.size() - 1 - i].first << endl;
+        bottom_prod *= vec[vec.size() - 1 - i].first;
     }
     cout << "total prod: " << prod << endl;
+    cout << "bottom 3 prod: " << bottom_prod << endl;
 
     return 0;
 }
