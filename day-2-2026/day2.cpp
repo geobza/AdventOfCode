@@ -20,16 +20,11 @@ int main() {
         return 1;
     }
     char target_ch;
-    char longest_target_ch;
     char current_ch = map['r'];
-    char longest_current_ch = map['r'];
     uint64_t total_distance = 0;
-    uint64_t longest_total_distance = 0;
 
     const string colours = "roygbv";
     int counts[6] = {0};
-
-    char ch;
     int current_pos = 0;
     uint64_t total = 0;
 
@@ -55,9 +50,10 @@ int main() {
         if (step < 0) step += 6;
         if (step == 0) step = 6;
 
-        total += step + (counts[p] - 1) * 6LL;
+        total += step + (counts[p] - 1) * 6LL; // ll for overflow prevention
         current_pos = p;
     }
+
     file.close();
 
     cout << "total dist: " << total_distance << endl;
