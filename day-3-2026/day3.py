@@ -1,19 +1,25 @@
 def main():
-    count = 0
-    list = []
+    grid = []
     with open('input.txt', 'r') as file:
         for line in file:
-            list.append(line.rstrip())
-
+            grid.append(line.rstrip())
+    count = 0
     # walk down; keep track of the side length and check the other corners
-    for row in list:
-        sidelength = 0
-        for char in row:
+    for row_index, row in enumerate(grid):
+        for col_index, char in enumerate(row):
             if char == '#':
-               # loop from this char pos to the end of the row, incr sidelength for each time # != #, and if it ==, mark pos and index 
+                for other_col in range(col_index+1, len(row)):
+                    if row[other_col] == '#':
+                        sidelength = other_col - col_index
+                        bottom_row = row_index + sidelength
+                        if bottom_row > len(grid) - 1:
+                            continue
+                        else:
+                            if grid[bottom_row][col_index] == '#' and grid[bottom_row][other_col] == '#':
+                                count += 1
 
-                
-    print(list) # print the list for debugging
+    print(count) 
+
 
 if __name__ == '__main__':
    main()
